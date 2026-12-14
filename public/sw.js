@@ -1,11 +1,11 @@
 /* Tide 的 Service Worker：外壳预缓存 + 运行时缓存，断网时仍能打开界面 */
-const VERSION = 'tide-v1.52.1';
+const VERSION = 'tide-v0.1.0-beta';
 const SHELL = [
   '/',
-  '/css/app.css?v=1.52.1',
+  '/css/app.css?v=0.1.0-beta',
   '/favicon.svg',
   '/icons/harbor.svg',
-  '/js/app.js?v=1.52.1',
+  '/js/app.js?v=0.1.0-beta',
   '/js/drafts.js',
   '/js/thread-drafts.js',
   '/js/media.js',

@@ -1,6 +1,6 @@
 {
   "name": "tide-chat",
-  "version": "1.52.1",
+  "version": "0.1.0-beta",
   "private": true,
   "description": "Tide 聊天室 —— 零原生依赖的实时聊天系统（Node.js + WebSocket + SQLite）",
   "type": "commonjs",

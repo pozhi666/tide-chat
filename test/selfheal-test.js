@@ -141,7 +141,7 @@ function runBootstrap(env, script) {
     if (IS_PG) ok('数据分支：PG 下按空库启动', /数据分支：没有可用备份|BOOTSTRAP_DATA_OFF=1/.test(out1), out1.split('\n').filter((l) => l.includes('数据分支')).join(' / '));
     else ok('数据分支：从备份恢复', /数据分支：从备份恢复/.test(out1));
     ok('服务分支：启动完成', /服务分支：启动完成/.test(out1));
-    ok('自检行带版本与 db 状态', /自检：version=\d+\.\d+\.\d+ db=ok/.test(out1), (out1.match(/自检：.*/) || [''])[0]);
+    ok('自检行带版本与 db 状态', out1.includes(`自检：version=${require("../package.json").version} db=ok`), (out1.match(/自检：.*/) || [''])[0]);
     ok('分支日志落到 logs/bootstrap.log', fs.existsSync(bootLog) && fs.readFileSync(bootLog, 'utf8').includes('数据分支'));
     const h1 = await waitHealth(3990);
     ok('服务真的起来了', !!h1 && h1.ok === true, JSON.stringify(h1));
