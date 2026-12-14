@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfbfc">
+<meta name="description" content="Tide 聊天室：话题房间、投票、多人通话与端到端加密私信">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="color-scheme" content="light dark">
+<title>Tide 聊天室</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css?v=1.52.1">
+</head>
+<body>
+
+<!-- ============ 登录 / 注册 ============ -->
+<section id="auth-screen" class="auth">
+  <div class="auth-card">
+    <div class="auth-art">
+      <h1><span class="logo-mark" aria-hidden="true"></span>Tide</h1>
+      <p>和朋友、团队，随时开聊。</p>
+    </div>
+
+    <div class="auth-side">
+    <div class="auth-heading">
+      <h2 id="auth-title">欢迎回来</h2>
+      <button class="icon-btn" type="button" id="auth-theme" aria-label="切换深浅色主题" title="切换深浅色主题">
+        <svg viewBox="0 0 24 24" class="moon"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+    <p id="auth-invite-hint" class="hint" hidden>登录后可以查看邀请，确认后才会加入。</p>
+    <div class="auth-tabs" role="tablist" aria-label="进入方式">
+      <button class="tab active" data-auth-tab="login" role="tab" aria-selected="true" aria-controls="login-form">登录</button>
+      <button class="tab" data-auth-tab="register" role="tab" aria-selected="false" aria-controls="register-form" tabindex="-1">注册</button>
+      <button class="tab" data-auth-tab="guest" role="tab" aria-selected="false" aria-controls="guest-form" tabindex="-1">游客</button>
+    </div>
+
+    <form id="login-form" class="auth-form" data-panel="login">
+      <label class="field" id="login-user-field">
+        <span>用户名</span>
+        <input name="username" autocomplete="username" required placeholder="请输入用户名" />
+      </label>
+      <div class="field" id="login-password-field">
+        <div class="field-top">
+          <label for="login-password">密码</label>
+          <button type="button" id="btn-forgot">忘记密码？</button>
+        </div>
+        <div class="password-wrap">
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="请输入密码" />
+          <button class="icon-btn reveal" type="button" aria-label="显示密码" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="form-error" role="alert" data-error></p>
+      <button class="btn primary block" type="submit" id="login-submit">进入聊天室<svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      <button class="btn ghost block" type="button" id="btn-webauthn-login" hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><path d="M2 20a6 6 0 0 1 11-3m5-3v7l2-2-2-2"/><circle cx="18" cy="11" r="3"/></svg>使用通行密钥登录</button>
+      <div class="oauth-row" id="oauth-row" hidden></div>
+      <details class="hint" id="login-hint" hidden>
+        <summary>首次启动？查看管理员登录说明</summary>
+        请使用 <code>admin / admin123</code> 登录，并立即修改密码。
+      </details>
+
+      <div id="login-totp" hidden>
+        <p class="hint" id="totp-login-hint">这个账号开启了两步验证，请输入身份验证器里的 6 位验证码。</p>
+        <label class="field">
+          <span id="totp-code-label">验证码</span>
+          <input name="totp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" />
+        </label>
+        <label class="row"><input type="checkbox" id="totp-recovery-toggle" /> <span>使用恢复码</span></label>
+        <p class="form-error" role="alert" data-error></p>
+        <button class="btn primary block" type="submit" id="login-totp-submit">验证并登录</button>
+        <button class="btn ghost block" type="button" id="btn-totp-back">返回重新登录</button>
+      </div>
+    </form>
+
+    <form id="register-form" class="auth-form" data-panel="register" hidden>
+      <label class="field">
+        <span>用户名</span>
+        <input name="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="3-24 个字符" />
+      </label>
+      <label class="field">
+        <span>昵称</span>
+        <input name="displayName" maxlength="40" placeholder="别人看到的名字，可留空" />
+      </label>
+      <div class="field">
+        <label for="register-password">密码</label>
+        <div class="password-wrap">
+          <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="至少 6 位" />
+          <button class="icon-btn reveal" type="button" aria-label="显示密码" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="form-error" role="alert" data-error></p>
+      <button class="btn primary block" type="submit">创建账号</button>
+    </form>
+
+    <form id="guest-form" class="auth-form" data-panel="guest" hidden>
+      <label class="field">
+        <span>昵称（可选）</span>
+        <input name="displayName" maxlength="20" placeholder="留空将自动分配昵称" />
+      </label>
+      <p class="form-error" role="alert" data-error></p>
+      <button class="btn primary block" type="submit">以游客身份进入</button>
+      <p class="hint">游客账号只在当前浏览器有效，换设备会丢失。</p>
+    </form>
+
+    <p class="auth-foot"><span id="server-status" role="status">正在连接服务器…</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 主界面 ============ -->
+<div id="app" class="app" hidden>
+  <div class="scrim" data-close-drawer></div>
+
+  <aside class="sidebar" id="sidebar">
+    <nav class="primary-nav" aria-label="主导航">
+      <span class="logo-mark small" data-logo aria-label="Tide"></span>
+      <button id="nav-messages" aria-current="page">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5c0 4.6-4 8.3-9 8.3a10 10 0 0 1-4-.8l-5 1.5 1.5-4.4A7.8 7.8 0 0 1 3 11.5c0-4.6 4-8.3 9-8.3s9 3.7 9 8.3Z"/><path d="M8 10h8m-8 4h5"/></svg>
+        消息<span id="inbox-count" class="badge" hidden></span>
+      </button>
+      <button id="btn-friends">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5m2 3a5 5 0 0 1 4 5"/></svg>
+        通讯录<span class="badge" id="friend-pending-count" hidden></span>
+      </button>
+      <button id="btn-browse-rooms">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2Z"/></svg>
+        发现
+      </button>
+      <button id="btn-bookmarks">
+        <svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z"/></svg>
+        收藏
+      </button>
+      <button id="btn-settings" title="个人设置">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2"/></svg>
+        我的
+      </button>
+    </nav>
+    <div class="sidebar-head">
+      <button class="icon-btn only-mobile" id="btn-drawer" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <strong id="inbox-title">消息</strong>
+      <button class="icon-btn" id="btn-compose" title="发起会话" aria-label="发起会话">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <button class="search-trigger" id="btn-open-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索用户、会话和消息</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="folder-tabs" id="folder-tabs" role="tablist" aria-label="会话分组"></div>
+    <div class="sidebar-scroll">
+      <button id="archive-entry" class="archive-entry" hidden></button>
+      <ul class="room-list" id="room-list" aria-label="会话列表"></ul>
+    </div>
+    <section id="mobile-primary-host" hidden></section>
+    <div class="me-bar" id="me-bar">
+      <button class="avatar-btn" id="btn-me" aria-label="个人设置" title="个人设置">
+        <span class="avatar" id="me-avatar">?</span>
+      </button>
+      <div class="me-info">
+        <strong id="me-name">…</strong>
+        <span class="me-status" id="me-status">
+          <i class="dot online"></i><em>在线</em>
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-resizer" id="sidebar-resizer" title="拖拽调整侧栏宽度"></div>
+
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="btn-back" aria-label="返回会话列表">
+        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="room-identity" id="room-identity" type="button" disabled>
+        <span class="room-avatar-slot" id="room-avatar-slot" aria-hidden="true"></span>
+        <span class="room-head">
+          <span id="room-name">选择一个会话</span>
+          <span id="room-topic">从会话列表打开聊天</span>
+        </span>
+      </button>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-room-search" title="在房间内搜索" aria-label="在房间内搜索">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-call-audio" title="语音通话" aria-label="语音通话">
+          <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-room-menu" title="更多" aria-label="房间菜单">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+        </button>
+        <button class="icon-btn topbar-extra" id="btn-notify" title="通知中心" aria-label="通知中心">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="notify-badge" id="notify-badge" hidden>0</span>
+        </button>
+        <button class="icon-btn topbar-extra" id="btn-pins" title="置顶消息">
+          <svg viewBox="0 0 24 24"><path d="M9 4h6l-1 7 4 3v2H6v-2l4-3z"/><path d="M12 16v5"/></svg>
+        </button>
+        <button class="icon-btn topbar-extra" id="btn-threads" title="话题列表">
+          <svg viewBox="0 0 24 24"><path d="M6 3v5a3 3 0 0 0 3 3h6"/><path d="M18 3v5a3 3 0 0 1-3 3H9"/><path d="M12 14v7"/><circle cx="12" cy="21" r="1.6"/></svg>
+        </button>
+        <button class="icon-btn topbar-extra" id="btn-call-video" title="视频通话">
+          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></svg>
+        </button>
+        <button class="icon-btn topbar-extra" id="btn-members" title="成员列表" aria-label="成员列表">
+          <svg viewBox="0 0 24 24"><path d="M17 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="connection-bar" id="connection-bar" hidden aria-label="实时连接状态">
+      <span class="connection-dot" aria-hidden="true"></span>
+      <div class="connection-copy" role="status" aria-atomic="true">
+        <strong id="connection-title"></strong>
+        <span id="connection-detail"></span>
+      </div>
+      <button type="button" id="connection-retry" hidden>立即重连</button>
+    </section>
+
+    <div class="pin-banner" id="pin-banner" hidden></div>
+
+    <div class="filter-bar" id="filter-bar" hidden>
+      <span class="filter-label">筛选中：</span>
+      <span class="filter-name" id="filter-name"></span>
+      <button type="button" class="filter-clear" id="filter-clear">一键清除</button>
+      <button type="button" class="filter-clear" id="filter-save">保存视图</button>
+      <div class="filter-views" id="filter-views"></div>
+    </div>
+    <section class="messages" id="messages" aria-live="polite">
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+        </span>
+        <h3>选个房间，说点什么</h3>
+        <p>消息会实时推送给房间里所有人。</p>
+      </div>
+    </section>
+
+    <button type="button" class="jump-latest" id="jump-latest" aria-label="回到最新消息" hidden>
+      <span id="jump-count" hidden>0</span>
+      <svg viewBox="0 0 24 24"><path d="M12 4v15m-7-7 7 7 7-7"/></svg>
+    </button>
+
+    <div class="call-banner" id="call-banner" hidden>
+      <span class="call-banner-text" id="call-banner-text">有人正在通话</span>
+      <button class="btn sm" id="call-banner-join" type="button">加入通话</button>
+    </div>
+    <div class="typing" id="typing" hidden></div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <div class="send-retry" id="send-retry" hidden>
+        <div class="send-retry-copy" role="status" aria-atomic="true">
+          <strong id="send-retry-title"></strong><span id="send-retry-preview"></span>
+        </div>
+        <button type="button" class="btn sm" id="btn-retry-send">重试原消息</button>
+        <button type="button" class="icon-btn" id="btn-dismiss-send" title="停止重试（不会撤回消息）" aria-label="停止重试，不撤回消息">×</button>
+      </div>
+      <div class="reply-preview" id="reply-preview" hidden>
+        <div class="reply-preview-copy" role="status" aria-atomic="true">
+          <div class="reply-preview-head"><span>引用回复</span><strong id="reply-name"></strong></div>
+          <span id="reply-body"></span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-cancel-reply" aria-label="取消回复">×</button>
+      </div>
+      <div class="composer-box">
+        <button type="button" class="icon-btn" id="btn-attach" title="发送文件" aria-label="发送文件">
+          <svg viewBox="0 0 24 24"><path d="m21.4 11.05-8.5 8.5a5 5 0 0 1-7.1-7.1l8.5-8.5a3.5 3.5 0 1 1 5 5l-8.5 8.5a2 2 0 0 1-2.9-2.9l8-8"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-emoji" title="表情" aria-label="表情">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+        </button>
+        <textarea id="composer-input" rows="1" maxlength="4000" placeholder="说点什么…" title="Enter 发送，Shift+Enter 换行" aria-label="消息输入框" aria-describedby="composer-keys composer-hint" enterkeyhint="send"></textarea>
+        <div class="composer-tools">
+          <button type="button" class="icon-btn" id="btn-composer-more" aria-expanded="false" aria-controls="composer-extra" title="更多" aria-label="更多操作">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <span class="composer-extra" id="composer-extra" hidden>
+            <button type="button" class="icon-btn" id="btn-emoji-compact" title="表情" aria-label="表情">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="btn-voice" title="按住说话（桌面点击开始/停止）" aria-label="语音消息">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="btn-poll" title="发起投票">
+              <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="btn-schedule" title="定时发送" aria-label="定时发送" hidden>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>
+            </button>
+          </span>
+          <button type="submit" class="send-btn" id="btn-send" aria-label="发送消息" disabled title="发送（Enter）">
+            <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="visually-hidden" id="composer-keys">Enter 发送，Shift+Enter 换行</span>
+      <div class="composer-hint" id="composer-hint"></div>
+      <div class="upload-progress" id="upload-progress" hidden><div class="bar"></div><span></span><button type="button" class="upload-cancel" id="upload-cancel">取消</button></div>
+    </form>
+    <panel class="notify-panel" id="notify-panel" hidden>
+      <header class="notify-head">
+        <h3>通知中心</h3>
+        <button class="icon-btn" id="notify-close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="notify-filters">
+        <button class="notify-filter active" data-filter="unread">未读</button>
+        <button class="notify-filter" data-filter="mention">@我</button>
+        <button class="notify-filter" data-filter="dm">私信</button>
+        <select id="notify-room" class="notify-room"><option value="">所有房间</option></select>
+      </div>
+      <ul class="notify-list" id="notify-list"></ul>
+      <footer class="notify-foot">
+        <button class="btn ghost" id="notify-read-all">全部标记已读</button>
+      </footer>
+    </panel>
+  </main>
+
+  <aside class="members-panel" id="members-panel">
+    <div class="panel-head">
+      <strong>成员</strong>
+      <button class="icon-btn" data-close-members aria-label="关闭成员列表"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="panel-body" id="member-list"></div>
+  </aside>
+</div>
+
+<!-- ============ 浮层 ============ -->
+<div class="modal-root" id="modal-root"></div>
+<div class="toast-root" id="toast-root"></div>
+<div class="call-overlay" id="call-overlay" hidden>
+  <div class="call-stage">
+    <div class="call-grid" id="call-remotes"></div>
+    <video id="call-local" class="call-local" autoplay playsinline muted></video>
+    <div class="call-info">
+      <strong id="call-peer">通话中</strong>
+      <span id="call-timer" class="call-timer">00:00</span>
+      <span id="call-state">正在连接…</span>
+    </div>
+    <div class="call-incoming" id="call-incoming" hidden></div>
+    <div class="call-stats" id="call-stats" hidden><i class="call-stats__dot"></i><span id="call-stats-text"></span></div>
+    <div class="call-controls">
+      <button class="call-btn" id="call-mute" title="静音">麦克风</button>
+      <button class="call-btn" id="call-camera" title="摄像头">摄像头</button>
+      <button class="call-btn" id="call-screen" title="共享屏幕">共享屏幕</button>
+      <button class="call-btn danger" id="call-hangup" title="挂断">挂断</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="file-input" hidden multiple>
+<input type="file" id="avatar-input" hidden accept="image/*">
+
+<script type="module" src="/js/app.js?v=1.52.1"></script>
+</body>
+</html>

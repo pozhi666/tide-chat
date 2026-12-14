@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1080" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#87cef5"/><stop offset=".52" stop-color="#d1edfc"/><stop offset=".85" stop-color="#fff2d6"/><stop offset="1" stop-color="#ffd4b1"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".18" y2="1">
+      <stop stop-color="#77d1e8"/><stop offset=".6" stop-color="#2188c5"/><stop offset="1" stop-color="#1055a2"/>
+    </linearGradient>
+    <path id="gull" d="M0 0q12 0 19 8Q26-1 40-4Q25 2 19 13Q12 4 0 0Z" fill="#1e4c76"/>
+    <path id="fir" fill="currentColor" d="M0 0l-10 30h5l-10 18h6l-9 17h36L9 48h6L5 30h5Z"/>
+    <path id="gleam" d="M-25 0q16-3 50 0-28 3-50 0" fill="#dff8ff"/>
+    <path id="star" d="M0-10Q1-1 8 0 1 1 0 10-1 1-8 0-1-1 0-10" fill="#fff"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h900v663H0z"/>
+  <circle cx="365" cy="488" r="112" fill="#fff9dc"/>
+  <g fill="#fffdf3">
+    <path opacity=".55" d="M900 205q-40-5-68 4-33-6-51 10-35-8-56 23-43-8-65 9-56-4-93 6l333-3Z"/>
+    <path opacity=".68" d="M0 310q68-9 84 19 39-6 55 15 39-7 49 6 43-2 72 7H0Z"/>
+    <path opacity=".85" d="M900 390q-74-7-108 24-37-8-62 16-52-3-70 12-47-3-78 7h318ZM0 456q40-5 57 14 60-15 92 11 38-6 53 7 60-3 126 7H0Z"/>
+  </g>
+  <use href="#gull" transform="translate(452 289) rotate(-12) scale(1.12)"/>
+  <use href="#gull" transform="translate(506 314) rotate(12) scale(.71)"/>
+  <use href="#gull" transform="translate(546 274) rotate(2) scale(.44)"/>
+  <use href="#gull" transform="translate(219 423) rotate(-9) scale(.5)"/>
+  <path fill="#b3cddd" d="M0 502l68 29 40 6 55 25 56 6 52 18 44 4 36 14 82-15 39-1 97-37 94-6 42-24 195-40v162H0Z"/>
+  <path fill="#7bb2ce" d="M0 532l120 27 37 21 103 24 38 13 64 9H0Zm900-44-79 38-126 11-90 43-51 10-27 14-70 13-31 11h474Z"/>
+  <path fill="#438fc0" d="M0 551l48 16 43 1 57 26 37 5 74 21 17 12H0Zm900-20-120 8-57 19-121 29-66 31-68 12h432Z"/>
+  <path fill="url(#sea)" d="M0 622h900v458H0z"/>
+  <path fill="#ffebc4" opacity=".9" d="M252 622h216l-56 4 28 4-89 3 134 7-112 3 54 6-90 3 126 5-96 5 45 8-135-6 50-6-101-6 95-6-71-8 94-4-52-3 50-6Z"/>
+  <path fill="#d1f6f8" d="m0 646 236-5-35 5zm490-10 274-5 22 5zm-260 42 201 10-163-3zm84 25 133-2-57 6-117-2zm-20 29 124-7-15 6-77 6zm-78-15 55 4-119-2Z"/>
+  <!-- 岬角、灯塔 -->
+  <g color="#30749a">
+    <use href="#fir" transform="translate(848 464) scale(1.45)"/>
+    <use href="#fir" transform="translate(810 489) scale(.87)"/>
+    <use href="#fir" transform="translate(786 504) scale(.8)"/>
+    <use href="#fir" transform="translate(881 433) scale(1.88)"/>
+  </g>
+  <g transform="translate(704 387)">
+    <path fill="#183f64" d="M-2-2h4v24h-4zM-20 35 0 14l20 21z"/>
+    <path fill="#ffbd6d" stroke="#203c5d" stroke-width="4" d="M-14 35h28v22h-28z"/>
+    <path stroke="#203c5d" stroke-width="2" d="M0 35v20m-22 1V45h44v11m-49 0h54"/>
+    <path fill="#fff7df" d="M-15 57h30l13 114h-56Z"/>
+    <path fill="#f16e48" d="M-18 82h36l3 28h-42zm-6 52h48l3 25h-54z"/>
+    <path fill="#173d60" opacity=".28" d="M15 57H2l4 114h22z"/>
+    <path fill="#153f64" d="M-24 56h48v6h-48zM-6 69h5v8h-5zm0 48h5v10h-5z"/>
+    <path fill="#fff7dd" d="M-76 150h61v31h-61z"/>
+    <path fill="#d65537" d="m-84 151 13-17h51l9 17z"/>
+    <path fill="#164467" d="M-49 157h10v18h-10zm-17 0h7v8h-7z"/>
+  </g>
+  <path fill="#246794" d="m900 488-68 46-87-3-27 15-62 5-23 7-42 7-54 56 363 4Z"/>
+  <g color="#15537c">
+    <use href="#fir" transform="translate(758 471) scale(1.3)"/>
+    <use href="#fir" transform="translate(788 493) scale(1.12)"/>
+    <use href="#fir" transform="translate(815 451) scale(1.65)"/>
+    <use href="#fir" transform="translate(845 502) scale(1.06)"/>
+    <use href="#fir" transform="translate(879 443) scale(1.8)"/>
+    <use href="#fir" transform="translate(607 528) scale(.68)"/>
+  </g>
+  <path fill="#144875" d="m900 508-37 12-38 6-50 27-58 4-54 29-70 12-36 27-38 7h381Z"/>
+  <path fill="#10395d" d="m900 550-83 9-52 32-69 16-27 30-35 11h266Z"/>
+  <path fill="#17649b" d="m900 649-272 4 93 5-39 5 139 2-46 7 125 3Z"/>
+  <path fill="#2b75a3" d="m0 571 65 24 77 10 45 24H0Z"/>
+  <!-- 帆船 -->
+  <g transform="translate(361 804) rotate(-6)">
+    <path fill="#fffbea" d="M0-219Q-49-111-151-43Q-67-36 0-43Z"/>
+    <path fill="#d0e8f2" d="M0-219Q-21-132-113-44L0-43Z"/>
+    <path fill="#fff" d="M8-245Q129-170 120-50L8-41Z"/>
+    <path fill="#ffeed3" d="M8-245q86 86 84 197l28-2Q129-170 8-245Z"/>
+    <path stroke="#123963" stroke-width="4" d="M4-259V-18M7-37l116-9"/>
+    <path fill="#ff704f" d="M6-259q19 4 59-2l-22 11 14 6q-32 5-51-1Z"/>
+    <path fill="#ebf9ff" d="M-48-20l21-17h82l29 20Z"/>
+    <path fill="#164875" d="M-29-25l7-8h22v8zm42 0v-8h32l14 8z"/>
+    <path fill="#12375d" d="M-174-32Q-66-14 132-22L105 4H-133Z"/>
+    <path stroke="#fff3dd" stroke-width="5" d="M-174-32Q-66-14 132-22"/>
+    <path fill="#ff7754" d="M-146-9h259l-9 11h-234z"/>
+  </g>
+  <path fill="#125598" d="m232 818 259-22-37 19-34 7-39 28-148-15 49-10Z"/>
+  <path fill="#99e6f6" d="M112 819q130-9 219-6l192-24-65 16 115 2-164 8-110 12 25-7Z"/>
+  <path fill="#136cb0" d="M0 774q88-12 207 15l-105 1 118 17L0 797Zm900-100q-171 14-329 50l148-10-187 39 368-24Z"/>
+  <path fill="#185ca8" d="M0 845q160 33 459 22l-83 13q277-9 524-85v285H0Z"/>
+  <path fill="#288ac4" d="M900 806q-88 18-234 60l69-3-134 38q113-17 299-59zM0 864l298 48-151-5 157 37L0 903Z"/>
+  <path fill="#114a92" d="M0 950q471 94 900-39v169H0Z"/>
+  <path fill="#0c4283" d="m0 974 380 78-97-6 309 34H0zm900 7-232 65 232-34z"/>
+  <g stroke="#c0f2ff" stroke-linecap="round" opacity=".62">
+    <path stroke-width="3" d="m51 694 70 4m511-12 98 3m-193 32-34 5m60 29 84-7M61 818l45 5m268 12 45-2m197-6 72-11m-624 51 99 17m240 44 77-5m-171 32 92 2m190 29 117-17"/>
+    <path stroke-width="1.5" d="m555 667 51-3m-563 5 163 5m464 64 97-7m-713 4 77 7m-89 106 95 12m380 4 90-12m14 55 171-32M74 959l207 29m242 39 117-8"/>
+  </g>
+  <use href="#gleam" x="354" y="673"/><use href="#gleam" x="362" y="853"/>
+  <use href="#gleam" x="283" y="754"/><use href="#gleam" x="404" y="868"/>
+  <use href="#gleam" x="167" y="773"/><use href="#gleam" x="353" y="917"/>
+  <use href="#star" x="400" y="697"/><use href="#star" x="296" y="738"/>
+  <use href="#star" x="475" y="874"/><use href="#star" x="266" y="889"/>
+  <use href="#star" x="588" y="767"/><use href="#star" x="174" y="814"/>
+</svg>

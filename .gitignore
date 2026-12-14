@@ -1,0 +1,21 @@
+node_modules/
+data/
+data/*.db
+data/*.db-*
+data/*.sqlite
+uploads/*
+!uploads/.gitkeep
+.env
+*.log
+.DS_Store
+
+# Local secrets, persisted data, and generated screenshots
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.pem
+*.key
+docs/ui-shots/**/*.png

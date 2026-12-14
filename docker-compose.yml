@@ -1,0 +1,40 @@
+# docker compose up -d
+# 数据在 tide-data 卷里，映射 3000 端口；要上 HTTPS 就把 reverse-proxy 那段放开
+services:
+  tide:
+    build: .
+    image: tide-chat:latest
+    container_name: tide
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      SECRET: "${SECRET:?请先在 .env 里设置 SECRET，例如 openssl rand -hex 32}"
+      PUBLIC_URL: "${PUBLIC_URL:-http://localhost:3000}"
+      ALLOW_REGISTER: "1"
+      ALLOW_GUEST: "1"
+      # 多实例时打开下面两行，并把第二个实例的 PEERS 指向第一个
+      # PEERS: "http://tide-2:3000"
+      # INTERNAL_SECRET: "${INTERNAL_SECRET:-}"
+      # 想启用真实发信就填 SMTP
+      # SMTP_HOST: "smtp.example.com"
+      # SMTP_PORT: "587"
+      # SMTP_USER: "noreply@example.com"
+      # SMTP_PASS: "${SMTP_PASS}"
+    volumes:
+      - tide-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 4s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  tide-data:

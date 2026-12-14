@@ -1,0 +1,283 @@
+{
+  "desktop": {
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 900
+    },
+    "topbar": {
+      "x": 260,
+      "y": 0,
+      "w": 1180,
+      "h": 52
+    },
+    "roomRow": 60,
+    "roomRowCount": 6,
+    "messages": {
+      "x": 260,
+      "y": 52,
+      "w": 1180,
+      "h": 788
+    },
+    "msgGaps": [
+      14,
+      14,
+      4,
+      14
+    ],
+    "msgBody": {
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "padding": "8px 12px",
+      "borderRadius": "14px 14px 5px",
+      "backgroundColor": "rgb(227, 240, 251)",
+      "color": "rgb(17, 24, 28)"
+    },
+    "msgText": {
+      "fontSize": "14px",
+      "lineHeight": "20.3px"
+    },
+    "composerBox": {
+      "x": 276,
+      "y": 840,
+      "w": 1148,
+      "h": 46
+    },
+    "composerInput": {
+      "fontSize": "14px",
+      "padding": "8px 4px"
+    },
+    "sendBtn": {
+      "x": 1381,
+      "y": 845,
+      "w": 36,
+      "h": 36
+    },
+    "typing": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "dayDivider": {
+      "x": 821,
+      "y": 452,
+      "w": 47,
+      "h": 24
+    },
+    "listTitle": {
+      "x": 8,
+      "y": 147,
+      "w": 243,
+      "h": 36
+    },
+    "searchTrigger": {
+      "x": 12,
+      "y": 58,
+      "w": 235,
+      "h": 36
+    },
+    "meBar": {
+      "x": 0,
+      "y": 843,
+      "w": 259,
+      "h": 57
+    },
+    "scroll": {
+      "sh": 788,
+      "ch": 788,
+      "st": 0
+    }
+  },
+  "desktopSettings": {
+    "rowH": 48,
+    "navH": 52,
+    "pane": {
+      "w": 390,
+      "h": 845
+    }
+  },
+  "mobileChat": {
+    "sidebar": {
+      "x": -390,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 52
+    },
+    "roomRow": 60,
+    "roomRowCount": 6,
+    "messages": {
+      "x": 0,
+      "y": 52,
+      "w": 390,
+      "h": 736
+    },
+    "msgGaps": [
+      14,
+      14,
+      4,
+      14
+    ],
+    "msgBody": {
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "padding": "8px 12px",
+      "borderRadius": "14px 14px 5px",
+      "backgroundColor": "rgb(227, 240, 251)",
+      "color": "rgb(17, 24, 28)"
+    },
+    "msgText": {
+      "fontSize": "14px",
+      "lineHeight": "20.3px"
+    },
+    "composerBox": {
+      "x": 8,
+      "y": 788,
+      "w": 374,
+      "h": 46
+    },
+    "composerInput": {
+      "fontSize": "14px",
+      "padding": "8px 4px"
+    },
+    "sendBtn": {
+      "x": 339,
+      "y": 793,
+      "w": 36,
+      "h": 36
+    },
+    "typing": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "dayDivider": {
+      "x": 171,
+      "y": 321,
+      "w": 47,
+      "h": 24
+    },
+    "listTitle": {
+      "x": -382,
+      "y": 155,
+      "w": 373,
+      "h": 36
+    },
+    "searchTrigger": {
+      "x": -378,
+      "y": 62,
+      "w": 365,
+      "h": 36
+    },
+    "meBar": {
+      "x": -390,
+      "y": 783,
+      "w": 389,
+      "h": 61
+    },
+    "scroll": {
+      "sh": 736,
+      "ch": 736,
+      "st": 0
+    }
+  },
+  "mobileList": {
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "topbar": {
+      "x": 390,
+      "y": 0,
+      "w": 390,
+      "h": 52
+    },
+    "roomRow": 60,
+    "roomRowCount": 6,
+    "messages": {
+      "x": 390,
+      "y": 52,
+      "w": 390,
+      "h": 736
+    },
+    "msgGaps": [
+      14,
+      14,
+      4,
+      14
+    ],
+    "msgBody": {
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "padding": "8px 12px",
+      "borderRadius": "14px 14px 5px",
+      "backgroundColor": "rgb(227, 240, 251)",
+      "color": "rgb(17, 24, 28)"
+    },
+    "msgText": {
+      "fontSize": "14px",
+      "lineHeight": "20.3px"
+    },
+    "composerBox": {
+      "x": 398,
+      "y": 788,
+      "w": 374,
+      "h": 46
+    },
+    "composerInput": {
+      "fontSize": "14px",
+      "padding": "8px 4px"
+    },
+    "sendBtn": {
+      "x": 729,
+      "y": 793,
+      "w": 36,
+      "h": 36
+    },
+    "typing": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "dayDivider": {
+      "x": 561,
+      "y": 321,
+      "w": 47,
+      "h": 24
+    },
+    "listTitle": {
+      "x": 8,
+      "y": 155,
+      "w": 373,
+      "h": 36
+    },
+    "searchTrigger": {
+      "x": 12,
+      "y": 62,
+      "w": 365,
+      "h": 36
+    },
+    "meBar": {
+      "x": 0,
+      "y": 783,
+      "w": 389,
+      "h": 61
+    },
+    "scroll": {
+      "sh": 736,
+      "ch": 736,
+      "st": 0
+    }
+  }
+}

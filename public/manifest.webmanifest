@@ -1,0 +1,21 @@
+{
+  "name": "Tide 聊天室",
+  "short_name": "Tide",
+  "description": "一个自带话题、投票、通话与端到端加密私信的聊天室",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbfbfc",
+  "theme_color": "#fbfbfc",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "打开私信", "url": "/#dms" },
+    { "name": "搜索", "url": "/#search" }
+  ]
+}
